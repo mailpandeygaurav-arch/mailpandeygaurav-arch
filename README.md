@@ -6,6 +6,16 @@ I lead the engineering of a multimedia AI platform on Azure Kubernetes Service, 
 
 ## Project highlights
 
+**[agent-harness](https://github.com/mailpandeygaurav-arch/agent-harness)**
+The model is one call. The harness is everything around it. A runnable agent harness, tested on real models via Groq.
+- Model gateway: auth, rate limits, team budgets, prompt injection check, PII masking
+- Action validator, per-user tool tokens, human approval (you can't approve your own request)
+- Budgets, checkpoints and undo, so a runaway or crashed agent stops safely
+- Agent memory: no source, no write; lower trust can't overwrite higher; "forget me" clears every store
+- Model router with eval-approved fallback, offline and online evals
+
+<a href="https://github.com/mailpandeygaurav-arch/agent-harness"><img src="https://raw.githubusercontent.com/mailpandeygaurav-arch/agent-harness/main/docs/architecture.png" width="520" alt="Agent harness architecture"></a>
+
 **[agentic-system-design](https://github.com/mailpandeygaurav-arch/agentic-system-design)**
 A runnable reference architecture for production agentic AI. The model decides, code commits.
 - Policy engine with risk tiers and hard limits
@@ -16,8 +26,8 @@ A runnable reference architecture for production agentic AI. The model decides, 
 
 ## Currently working on
 
-- Agent memory architecture: what gets written, what expires, and what's allowed back into the context
-- Adding the gaps the community found in v2: re-checking state before writes, per-user tool permissions, and evidence for approvers
+- Running the agent harness against more real models and turning live failures into eval cases
+- Agent memory in production: consolidation, conflicts and what is allowed back into the context
 
 ## Stack
 
